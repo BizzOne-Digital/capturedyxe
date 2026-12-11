@@ -7,7 +7,7 @@ import { getPublishedServices } from "@/lib/data/public";
 import { experienceGalleryShots } from "@/lib/experience-gallery";
 
 export const metadata = {
-  title: "Experiences & Services",
+  title: "Services",
   description:
     "Modern-retro photo booth experiences with backdrops, props, custom templates, prints, and digital sharing for every celebration.",
 };
@@ -28,7 +28,7 @@ export default async function ServicesPage() {
       <section className="section-y bg-porcelain border-b border-ink/5">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <Reveal>
-            <h1 className="font-display text-5xl md:text-6xl">The experience</h1>
+            <h1 className="font-display text-5xl md:text-6xl">Our services</h1>
             <p className="mt-6 max-w-2xl text-lg text-taupe">
               A polished booth presence, warm lighting, and templates tailored to your event — without the
               chaos of a phone-only photo corner.
@@ -87,7 +87,7 @@ export default async function ServicesPage() {
                     variant="secondary"
                     className="mt-8"
                   >
-                    Plan this experience
+                    Plan this service
                   </ButtonLink>
                 </div>
                 <div className={`lg:col-span-7 relative aspect-[16/10] rounded-3xl overflow-hidden film-frame ${i % 2 === 1 ? "lg:order-1" : ""}`}>

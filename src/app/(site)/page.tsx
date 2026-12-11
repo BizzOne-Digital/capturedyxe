@@ -12,6 +12,7 @@ import { variantCycle } from "@/components/motion/variants";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   getActivePackages,
+  getPublishedServices,
   getPublishedFaqs,
   getPublishedGallery,
   getSiteSettings,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/data/public";
 import { formatCadWithTaxNote } from "@/lib/money";
 import { getSiteUrl } from "@/lib/site-url";
+import { getServicePageHref } from "@/lib/experience-nav";
 import { safeImageSrc } from "@/lib/image-src";
 import { siteImages } from "@/lib/site-images";
 import { fetchGooglePlaceReviews } from "@/lib/google-place";
@@ -61,6 +63,7 @@ const audiences = [
 export default async function HomePage() {
   const settings = await getSiteSettings();
   const packages = await getActivePackages();
+  const services = await getPublishedServices();
   const gallery = await getPublishedGallery();
   const faqs = await getPublishedFaqs();
   const googleReviews = await fetchGooglePlaceReviews();
@@ -136,6 +139,48 @@ export default async function HomePage() {
         />
       </section>
 
+      {services.length > 0 && (
+        <section id="services" className="section-y scroll-mt-24">
+          <div className="mx-auto max-w-7xl px-4 md:px-8">
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+              <Reveal>
+                <p className="text-xs uppercase tracking-[0.25em] text-champagne">What we offer</p>
+                <h2 className="mt-3 font-display text-4xl md:text-5xl">Our Services</h2>
+                <p className="mt-3 max-w-xl text-taupe">
+                  Photo booth setups tailored to your event, with professional on-site support.
+                </p>
+              </Reveal>
+              <ButtonLink href="/services" variant="secondary">View All Services</ButtonLink>
+            </div>
+            <StaggerGroup className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
+              {services.map((svc, i) => (
+                <StaggerItem key={String(svc._id)} variant={variantCycle[i % variantCycle.length]}>
+                  <Link
+                    href={getServicePageHref(svc.slug)}
+                    className="lift-card group block h-full overflow-hidden rounded-3xl border border-ink/10 bg-porcelain transition-shadow hover:shadow-[0_20px_50px_rgba(25,25,25,0.12)]"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sand/40">
+                      <Image
+                        src={safeImageSrc(svc.imageUrl)}
+                        alt={svc.imageAlt || svc.title}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <h3 className="font-display text-2xl">{svc.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-taupe">{svc.summary}</p>
+                      <span className="mt-4 inline-block text-sm font-medium text-champagne">Learn more</span>
+                    </div>
+                  </Link>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </div>
+        </section>
+      )}
+
       <section className="bg-sand/40 section-y">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <Reveal>
@@ -160,7 +205,7 @@ export default async function HomePage() {
             <Reveal>
               <h2 className="font-display text-4xl md:text-5xl">Packages</h2>
               <p className="mt-3 max-w-xl text-taupe">
-                Standard, Signature, and Elite experiences — starting from{" "}
+                Standard, Signature, and Elite packages — starting from{" "}
                 {formatCadWithTaxNote(settings.startingPriceCents)}. Final quotes depend on your package and
                 requested extras.
               </p>

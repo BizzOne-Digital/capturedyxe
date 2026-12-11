@@ -19,7 +19,7 @@ export function buildExperienceNavLinks(services: PublicService[]): ExperienceNa
   const sorted = [...services].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
   return [
-    { href: "/services", label: "All experiences", slug: "all" },
+    { href: "/services", label: "All services", slug: "all" },
     ...sorted.map((svc) => ({
       href: getServicePageHref(svc.slug),
       label: svc.title,

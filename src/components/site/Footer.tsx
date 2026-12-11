@@ -16,9 +16,9 @@ type FooterLink = { href: string; label: string; external?: boolean };
 
 const linkGroups: { title: string; links: FooterLink[] }[] = [
   {
-    title: "Experiences",
+    title: "Services",
     links: [
-      { href: "/services", label: "All experiences" },
+      { href: "/services", label: "All services" },
       { href: "/weddings", label: "Weddings" },
       { href: "/corporate-events", label: "Corporate events" },
       { href: "/gallery", label: "Gallery" },

@@ -11,7 +11,7 @@ import { isExperienceNavActive, isExperiencesSectionActive } from "@/lib/experie
 const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { type: "experiences" as const, label: "Experiences" },
+  { type: "experiences" as const, label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/brands", label: "Brands" },
   { href: "/pricing", label: "Pricing" },
@@ -75,7 +75,7 @@ function ExperiencesDropdown({
           isActive ? "border-b border-ink pb-0.5 text-ink" : ""
         }`}
       >
-        Experiences
+        Services
         <ChevronDown
           className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           aria-hidden
@@ -186,7 +186,7 @@ export function Header({ siteName, experienceLinks }: HeaderProps) {
                       aria-expanded={mobileExpOpen}
                       onClick={() => setMobileExpOpen((v) => !v)}
                     >
-                      Experiences
+                      Services
                       <ChevronDown
                         className={`h-4 w-4 transition-transform ${mobileExpOpen ? "rotate-180" : ""}`}
                       />

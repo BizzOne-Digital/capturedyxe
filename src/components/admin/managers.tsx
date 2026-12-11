@@ -32,7 +32,7 @@ export function ServicesManager() {
     <ResourceManager
       title="Services"
       noun="service"
-      intro="The experiences you offer. Published services appear on the Services page."
+      intro="The services you offer. Published services appear on the Services page and the home page."
       apiUrl="/api/admin/services"
       thumbKey="imageUrl"
       statusKey="status"
